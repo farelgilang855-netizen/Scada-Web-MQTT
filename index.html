@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCADA Dashboard - MQTT Real-Time</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Library MQTT.js -->
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <header class="glass-panel header">
+      <h1><span class="highlight">SCADA</span> MQTT</h1>
+      <div class="status-indicator">
+        <div id="connection-dot" class="dot disconnected"></div>
+        <span id="connection-status">Connecting to MQTT Broker...</span>
+      </div>
+    </header>
+
+    <main class="grid-layout">
+      <!-- 10 Lampu Indikator Section -->
+      <section class="glass-panel widget io-panel">
+        <h2>Output PLC (Indikator)</h2>
+        <p class="subtitle">Modbus Address 0 - 9</p>
+        <div class="indicator-grid" id="indicator-container">
+          <!-- Digenerate oleh app.js -->
+        </div>
+      </section>
+
+      <!-- 5 Pushbutton Control Section -->
+      <section class="glass-panel widget io-panel">
+        <h2>Input PLC (Pushbutton)</h2>
+        <p class="subtitle">Modbus Address 10 - 14</p>
+        <div class="control-grid" id="control-container">
+          <!-- Digenerate oleh app.js -->
+        </div>
+      </section>
+
+      <!-- Analog Chart Section -->
+      <section class="glass-panel widget chart-widget">
+        <h2>SCADA Monitoring Analog</h2>
+        <p class="subtitle">Modbus Address 15 - 16</p>
+        
+        <div class="analog-tiles">
+          <div class="tile">
+            <div class="label">Analog 1 (A1)</div>
+            <div id="a1Val" class="value">--</div>
+          </div>
+          <div class="tile">
+            <div class="label">Analog 2 (A2)</div>
+            <div id="a2Val" class="value">--</div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="trendChart"></canvas>
+        </div>
+        <div class="footer">Last update: <span id="ts">-</span></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
